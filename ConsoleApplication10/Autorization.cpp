@@ -135,7 +135,7 @@ void SuperAdminMenu()
 		}
 		else if (choose == L"7")
 		{
-
+			ChangeAccounts();
 		}
 		else if (choose == L"8")
 		{

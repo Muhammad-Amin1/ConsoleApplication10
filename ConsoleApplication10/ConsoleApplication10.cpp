@@ -11,7 +11,11 @@ int main()
     Start();
 
    
+   
+    delete[] salesArr;
+    delete[] fineArr;
     
+
     delete[] loginArr;
     delete[] passArr;
     delete[] statusArr;
