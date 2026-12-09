@@ -11,7 +11,8 @@
 void Getline(std::wstring& str);
 bool IsNumber(const std::wstring& str);
 bool isNotSame(const std::wstring& str, std::wstring* nameArr, size_t arrSize);
-inline void Err()
+int isNotSame(const int& id, size_t* idArr, size_t arrSize);
+__forceinline void Err()
 {
 	std::wcout << L"Некорректный ввод\n\n";
 	Sleep(1500);

@@ -147,6 +147,7 @@
     <ClCompile Include="ConsoleApplication10.cpp">
       <AdditionalOptions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
+    <ClCompile Include="Seling.cpp" />
     <ClCompile Include="ServiceFunc.cpp" />
     <ClCompile Include="Storage.cpp" />
     <ClCompile Include="Supplier.cpp" />

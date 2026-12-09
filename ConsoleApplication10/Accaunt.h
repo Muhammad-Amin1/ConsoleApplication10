@@ -31,7 +31,8 @@ void ChangeAccounts();
 void CreateAccount();
 void ShowUsers(int mode = 0);
 void ChangePass();
-
+void ChangStatus();
+void DeleteAccount();
 
 void CreateSet();
 bool CheckLogin(const std::wstring& login);
@@ -39,3 +40,4 @@ bool CheckPass(const std::wstring& pass);
 
 
 #endif // !_ACCAUNT_HPP_
+ 

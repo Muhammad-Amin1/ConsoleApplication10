@@ -2,6 +2,7 @@
 #define _AUTORIZATION_HPP_
 
 #include "Storage.h"
+#include "Seling.h"
 
 void Start();
 bool Login();
