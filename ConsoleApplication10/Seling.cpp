@@ -13,10 +13,11 @@ double cashBox = rand() % 7000 + 5000;
 
 void Selling()
 {
-	std::wstring chooseId, chooseCount;
-	int id = 0;
+	std::wstring chooseId, chooseCount, choose, chooseMoney;
+	int id = 0, cardChance = 0, sleepTimer = 0;
 	size_t count = 0;
 	bool isSellingBegin = false;
+	double totalSum = 0.0, money = 0.0;
 
 
 	while (true)
@@ -24,7 +25,7 @@ void Selling()
 		ShowStorage();
 		std::wcout << L"Введите ID пользователя или \"exit\" для завершение покупки";
 		Getline(chooseId);
-		if (chooseId == L"exit" || chooseId == L"Exit" && !isSellingBegin)
+		if ((chooseId == L"exit" || chooseId == L"Exit") && !isSellingBegin)
 		{
 			std::wcerr << L"Выход без покупок";
 			Sleep(1500);
@@ -32,7 +33,161 @@ void Selling()
 		}
 		else if (chooseId == L"exit" || chooseId == L"Exit")
 		{
-			//todo
+			while (true)
+			{
+				system("cls");
+				PrintCheck(totalSum);
+				std::wcout << L"Подтвердить покупки?\n1 - да\n2 - Дщбавить еще товары\n3 - Отмени покупки\n\n" << L"Ввод: ";
+				Getline(choose);
+				if (choose == L"1")
+				{
+					while (true)
+					{
+						system("cls");
+						PrintCheck(totalSum);
+						std::wcout << L"Выберите способ оплаты\n1 - Наличные\n2 - Картой\n3 - Вернутся назад\n\n" << L"Ввод: ";
+						Getline(choose);
+
+						if (choose == L"1")
+						{
+							std::wcout << L"Введите кол-во наличных: ";
+							Getline(chooseMoney);
+							if (IsNumber(chooseMoney))
+							{
+								money = std::stod(chooseMoney);
+									
+								if (money < totalSum)
+								{
+									std::wcout << L"Недостаточно средств!\n ";
+									Sleep(1500);
+								}
+
+								else if (money - totalSum > cashBox)
+								{
+									std::wcout << L"Нет возможностей выдать сдачу!\n ";
+									Sleep(1500);
+								}
+
+								else
+								{
+									std::wcout << L"Принято:" << money << L"рублей\n";
+									Sleep(500);
+									std::wcout << L"Оплата прошла успешно. Сдача" << money - totalSum << L" рублей";
+									system("pause");
+									cashBox += totalSum;
+									cashIncome += totalSum;
+									salesArr[currentId] += totalSum;
+
+									for (size_t  i = 0; i < checkSize; i++)
+									{
+										currentStorageSize -= countArrCheck[i];
+									}
+
+									DeleteCheck();
+									return;
+
+								}
+
+							}
+						}
+
+						else if (choose == L"2")
+						{
+							cardChance = rand() % 100 + 1;
+							sleepTimer = 105;
+
+							std::wcout << L"приложите карту";
+							system("pause");
+
+							if (cardChance <= 30)
+							{
+								for (int i = 5; i >= 0; i--)
+								{
+									Beep(i * 150 + 10, 300);
+									std::wcout << L" ";
+									Sleep(sleepTimer);
+									sleepTimer -= 20;
+
+								}
+								std::wcout << L"Соединение не установлено \n\n";
+								Sleep(1500);
+							}
+
+							else
+							{
+								for (int i = 5; i >= 0; i--)
+								{
+									Beep(700, 300);
+									std::wcout << L" ";
+									Sleep(sleepTimer);
+									sleepTimer -= 20;
+
+								}
+								std::wcout << L"Оплато прошла успешно \n\n";
+								Sleep(1500);
+								nonChashIncome += totalSum;
+								salesArr[currentId] += totalSum;
+								for (size_t i = 0; i < checkSize;i++)
+								{
+									currentStorageSize -= countArrCheck[i];
+								}
+
+								DeleteCheck();
+								return;
+							}
+
+						}
+
+						else if (choose == L"3")
+						{
+							break;
+						}
+
+						else if ((choose == L"Bad" || choose == L"bad") && (currentStatus == L"Superadmin" || currentStatus == L"Admin"))
+						{
+							std::wcout << L"Чек оплаты\n";
+							Sleep(1500);
+
+							for (size_t i = 0; i < checkSize;i++)
+							{
+								currentStorageSize -= countArrCheck[i];
+							}
+
+							DeleteCheck();
+							return;
+						}
+
+						else
+						{
+							
+						}
+					}
+
+				}
+
+				else if (choose == L"2")
+				{
+					break;
+				}
+
+				else if (choose == L"3")
+				{
+					for (size_t i = 0; i < checkSize; i++)
+					{
+						countArr[idArrCheck[i] - 1] += countArrCheck[i];
+					}
+					DeleteCheck();
+					std::wcout << L"Отмена покупки\n";
+					Sleep(1500);
+					return;
+				}
+
+				else
+				{
+					Err();
+				}
+			}
+
 		}
 
 		else if (IsNumber(chooseId))
@@ -60,16 +215,28 @@ void Selling()
 					count = std::stoull(chooseCount);
 					if (count < 1 || count > countArr[id])
 					{
-						std::wcout << L"Щшыбка кол-вою Осталось на скалде" << countArr[id] << L"\n";
+						std::wcout << L"Ощыбка кол-во Осталось на скалде" << countArr[id] << L"\n";
 						Sleep(1500);
 					}
 
 					else
 					{
-						size_t checkId = isNotSame(nameArr[id], nameArrCheck, checkSize);
+						int checkId = isNotSame(id, idArrCheck, checkSize);
 						if (checkId < 0)
 						{
+							ArrPushBack(idArrCheck, checkSize);
+							ArrPushBack(nameArrCheck, checkSize);
+							ArrPushBack(countArrCheck, checkSize);
+							ArrPushBack(priceArrcheck, checkSize);
+							ArrPushBack(totalPriceArrCheck, checkSize);
 
+							idArrCheck[checkSize - 1] = idArr[id];
+							nameArrCheck[checkSize - 1] = nameArr[id];
+							countArrCheck[checkSize - 1] = count;
+							priceArrcheck[checkSize - 1] = priceArr[id];
+							totalPriceArrCheck[checkSize - 1] = count * priceArr[id];
+							countArr[id] -= count;
+							totalSum += priceArr[id];
 						}
 
 						else
@@ -78,6 +245,7 @@ void Selling()
 							totalPriceArrCheck[checkId] += countArr[id] * priceArr[id];
 							countArr[id] -= count;
 							currentStorageSize -= count;
+							totalSum += count * priceArr[id];
 
 						}
 
@@ -111,4 +279,48 @@ void Selling()
 
 
 
+}
+
+void PrintCheck(const double& totalSum)
+{
+	std::wcout << L" ID\t" << std::left << std::setw(40) << L"Название товара\t\t"
+		<< L" Цена за ед.\t" << L"Кол-во\t\t" << L"Итого";
+
+	for (size_t i = 0; i < checkSize; i++)
+	{
+		std::wcout << i + 1 << L"  " << idArrCheck[i] << L"\t" << std::left << std::setw(40)
+			<< nameArrCheck[i] << L"\t" << std::fixed << std::setprecision(2)
+			<< priceArrcheck[i] << L"\t\t" << countArrCheck[i] << L"\t\t"
+			<< totalPriceArrCheck[i] << L"\n";
+	}
+	std::wcout << L"\n\n\tИтого к оплате: " << totalSum << L"\n\n";
+}
+
+void DeleteCheck()
+{
+	delete[]idArrCheck;
+	delete[]nameArrCheck;
+	delete[]countArrCheck;
+	delete[]priceArrcheck;
+	delete[]totalPriceArrCheck;
+
+	idArrCheck = nullptr;
+	nameArrCheck = nullptr;
+	countArrCheck = nullptr;
+	priceArrcheck = nullptr;
+	totalPriceArrCheck = nullptr;
+
+}
+
+void ShowIncome()
+{
+	system("cls");
+	std::wcout << L"Наличные в кассе: " << cashBox << L"\n";
+	std::wcout << L"Доход за безналичный расчет: " << nonChashIncome << L"\n";
+	std::wcout << L"Доход за наличный расчет: " << cashIncome << L"\n\n";
+	std::wcout << L"Ваши продажы: " << salesArr[currentId]x << L"\n";
+	std::wcout << L"Ваша премия: " << salesArr[currentId] * 0.01<< L"\n";
+	std::wcout << L"Ваши штрафы: " << fineArr[currentId] << L"\n\n";
+	std::wcout << L"Общий доход смены: " << cashIncome + nonChashIncome << L"\n\n";
+	system("pause");
 }

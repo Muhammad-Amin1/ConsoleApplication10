@@ -15,6 +15,9 @@ extern double nonChashIncome;
 extern double cashBox;
 
 void Selling();
+void PrintCheck(const double& totalSum);
+void DeleteCheck();
+void ShowIncome();
 
 
 
